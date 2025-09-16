@@ -1,71 +1,82 @@
-# 📚 PDF Question Answering using Gemini + HuggingFace + LangChain
+# 🤖📄 PDF Q\&A with Gemini, HuggingFace, and LangChain
 
-This project is a simple yet powerful Q&A pipeline that allows you to query a PDF file and receive AI-generated answers using:
-- 💡 **LangChain** for document splitting, embeddings, and vector storage
-- 🧠 **HuggingFace** MiniLM for semantic similarity
-- 💃 **ChromaDB** as a persistent vector store
-- 🤖 **Google Gemini API** for generating natural language responses
+Unlock insights from your PDFs using a powerful RAG (Retrieval-Augmented Generation) pipeline that combines:
 
----
-
-## 🧠 What It Does
-
-1. Loads and reads your PDF file (e.g., `How We Think.pdf`)
-2. Splits the document into smaller chunks using `RecursiveCharacterTextSplitter`
-3. Embeds these chunks using HuggingFace `all-MiniLM-L6-v2`
-4. Stores the embeddings in a local Chroma vector database
-5. Takes your query, finds the most relevant chunks
-6. Passes the results to Google Gemini for answer generation
+- 🧠 **LangChain** – for chunking, embedding, and retrieval
+- 📚 **HuggingFace MiniLM** – for high-quality sentence embeddings
+- 🧱 **ChromaDB** – for fast, persistent vector storage
+- ✨ **Google Gemini API** – for generating natural language answers
 
 ---
 
-## 📁 Folder Structure
+## 🚀 What This Project Does
 
-```plaintext
-📆pdf-gemini-qa/
- ├ 📄 rag.py
- ├ 📄 requirements.txt (below you can see)
- ├ 📄 .env
- ├ 📄 How We Think.pdf
- ┗ 📁 chroma_db_nccn/
+This app allows you to query a PDF (e.g., _How We Think.pdf_) and get precise, contextual answers using AI.
+
+**Under the hood:**
+
+1. 📥 Loads a PDF document
+2. ✂️ Splits it into semantic chunks
+3. 🧬 Embeds each chunk using HuggingFace’s `all-MiniLM-L6-v2`
+4. 📚 Stores embeddings in **ChromaDB**
+5. 🔍 Retrieves the most relevant chunks for your query
+6. 💬 Sends them to **Gemini** for answer generation
+
+---
+
+## 🗂️ Project Structure
+
+```bash
+RAG-Fusion-Using-Gemini/
+├── rag.py                  # Main script
+├── main.py                 # Entry point (optional name)
+├── How We Think.pdf        # Sample PDF
+├── requirements.txt        # Dependencies
+├── .env                    # Gemini API key
+└── chroma_db_nccn/         # Local Chroma vector store
 ```
 
 ---
 
-## 📆 Requirements & Setup
+## ⚙️ Setup Instructions
 
-### 🐍 Python Version
+### 🐍 Prerequisites
 
-- Python 3.8 or higher
+- Python 3.8+
 
-### ⚖️ Setup Instructions
+### 🔧 Installation Steps
 
 ```bash
-# Clone the repo
-git clone https://github.com/your-username/pdf-gemini-qa.git
-cd pdf-gemini-qa
+# Clone the repository
+git clone https://github.com/your-username/RAG-Fusion-Using-Gemini.git
+cd RAG-Fusion-Using-Gemini
 
-# Create a virtual environment
+
+# Set up a virtual environment
 python -m venv venv
-source venv/bin/activate   # On Windows use: venv\Scripts\activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-### 📄 Create .env File
+---
 
-You need to add your Gemini API key to a `.env` file in the root folder:
+### 🔐 Environment Configuration
 
-```env
-GEMINI_API_KEY=your_actual_api_key_here
+Create a `.env` file in the root directory:
+
+```bash
+echo "GEMINI_API_KEY=your_actual_api_key_here" > .env
 ```
+
+You can get your API key from [Google AI Studio](https://ai.google.dev/).
 
 ---
 
-## 📚 Required Packages
+## 📦 Dependencies
 
-Here’s what’s in your `requirements.txt`:
+### ✅ `requirements.txt`
 
 ```txt
 langchain
@@ -78,81 +89,73 @@ google-generativeai
 PyPDF2
 ```
 
-### 🕽️ Installation (Alternative Manual Way)
-
-If you’re not using `requirements.txt`, you can install packages manually:
+> Prefer manual installation?
 
 ```bash
-pip install langchain
-pip install langchain-community
-pip install chromadb
-pip install huggingface-hub
-pip install sentence-transformers
-pip install python-dotenv
-pip install google-generativeai
-pip install PyPDF2
+pip install langchain chromadb huggingface-hub sentence-transformers \
+python-dotenv google-generativeai PyPDF2
 ```
 
 ---
 
-## 🛠 Usage
+## ▶️ Running the App
 
-Run the script:
+Launch the script:
 
 ```bash
 python main.py
 ```
 
-You'll be prompted:
+You’ll be prompted with:
 
 ```bash
 What is your Query:
 ```
 
-Ask questions based on the content of your PDF!
+Type your question based on the PDF’s content.
 
 ---
 
-## ✅ Example Query
+## 💬 Example Interaction
 
 ```bash
 What is your Query: What is reflective thinking according to the author?
+
+Gemini: Reflective thinking, as described by the author, is...
 ```
 
 ---
 
-## 🔐 Environment Variables
+## 🧠 Behind the Scenes: Prompt Structure
 
-- `GEMINI_API_KEY`: Your API key from Google AI Studio (https://ai.google.dev/)
+Example prompt sent to Gemini:
 
----
-
-## 🧪 Sample Prompt Sent to Gemini
-
-```txt
+```
 ## Context:
-<relevant document content>
+<Relevant extracted content>
 
 ## Query:
 Why does the author emphasize reflective thinking?
 
 ## Instructions:
-- Use ONLY the provided context to answer the query.
-- If the context does not contain enough information, say "I don't have enough information."
-- Provide factual and well-structured responses.
+- Use ONLY the provided context to answer.
+- If there’s not enough information, say so clearly.
+- Answer factually and concisely.
 ```
 
 ---
-## 🙌 Acknowledgments
-HuggingFace
 
-LangChain
+## 📌 Environment Variable
 
-Google AI / Gemini
+| Variable         | Description                |
+| ---------------- | -------------------------- |
+| `GEMINI_API_KEY` | Your Google Gemini API Key |
 
-## 🙌 Acknowledgments
+---
 
-- [HuggingFace](https://huggingface.co/)
-- [LangChain](https://www.langchain.com/)
-- [Google AI / Gemini](https://ai.google.dev/)
+## 🙏 Acknowledgments
 
+- 🤗 [HuggingFace](https://huggingface.co/)
+- 🔗 [LangChain](https://www.langchain.com/)
+- 🔮 [Google AI / Gemini](https://ai.google.dev/)
+- 🧱 [ChromaDB](https://www.trychroma.com/)
